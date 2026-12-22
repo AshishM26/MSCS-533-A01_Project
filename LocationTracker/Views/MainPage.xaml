@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:vm="clr-namespace:LocationTracker.ViewModels"
+             x:Class="LocationTracker.Views.MainPage" x:DataType="vm:MainViewModel"
+             Title="Location Tracker" BackgroundColor="#F2F5F8">
+    <ScrollView>
+        <Grid Padding="20,12,20,20" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="14">
+            <VerticalStackLayout Spacing="3">
+                <Label Text="LOCATION TRACKER" FontSize="12" CharacterSpacing="2" TextColor="#42617C" />
+                <Label Text="Your movement, mapped." FontSize="26" FontFamily="OpenSansSemibold" TextColor="#132D46" />
+                <Label Text="Local history · Foreground only" FontSize="12" TextColor="#52697E" />
+            </VerticalStackLayout>
+            <Border Grid.Row="1" BackgroundColor="White" Stroke="#DCE5ED" StrokeShape="RoundRectangle 16" Padding="16,12">
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" RowSpacing="5">
+                    <Label Text="{Binding TrackingLabel}" FontSize="12" FontFamily="OpenSansSemibold" TextColor="#176B66" />
+                    <Label Grid.Column="1" Text="{Binding SampleSummary}" FontSize="14" TextColor="#132D46" AutomationId="SampleCount" />
+                    <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding LastSample}" FontSize="12" TextColor="#52697E" />
+                    <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding SourceSummary}" FontSize="12" TextColor="#52697E" />
+                </Grid>
+            </Border>
+            <Grid Grid.Row="2" RowDefinitions="320,Auto" RowSpacing="8">
+                <Border Stroke="#DCE5ED" StrokeShape="RoundRectangle 16">
+                    <maps:Map x:Name="HistoryMap" MapType="Street" IsShowingUser="False"
+                              IsScrollEnabled="True" IsZoomEnabled="True"
+                              SemanticProperties.Description="Location history map with density circles" />
+                </Border>
+                <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center">
+                    <Label Text="Sample density" FontSize="11" TextColor="#52697E" />
+                    <Label Text="● Low" FontSize="11" TextColor="#007EAB" />
+                    <Label Text="● Medium" FontSize="11" TextColor="#956100" />
+                    <Label Text="● High" FontSize="11" TextColor="#BB3243" />
+                </HorizontalStackLayout>
+            </Grid>
+            <VerticalStackLayout Grid.Row="3" Spacing="6">
+                <Label x:Name="MapNotice" Text="Map tiles unavailable? Check connectivity and the map key setup in README."
+                       FontSize="11" TextColor="#7A5117" />
+                <Label Text="{Binding Status}" FontSize="13" TextColor="#132D46" AutomationId="Status" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#176B66" HeightRequest="20" />
+            </VerticalStackLayout>
+            <Grid Grid.Row="4" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Button Text="Start Tracking" Clicked="OnStartClicked" IsEnabled="{Binding CanStart}" AutomationId="StartTracking" />
+                <Button Grid.Column="1" Text="Stop Tracking" Clicked="OnStopClicked" IsEnabled="{Binding CanStop}" AutomationId="StopTracking" />
+                <Button Grid.Row="1" Text="Center on Me" Clicked="OnCenterClicked" IsEnabled="{Binding CanCenter}" AutomationId="CenterOnMe" Style="{StaticResource SecondaryButton}" />
+                <Button Grid.Row="1" Grid.Column="1" Text="Clear History" Clicked="OnClearClicked" IsEnabled="{Binding CanClear}" AutomationId="ClearHistory" Style="{StaticResource SecondaryButton}" />
+            </Grid>
+            <Border Grid.Row="5" BackgroundColor="#EAF0F6" Stroke="#DCE5ED" StrokeShape="RoundRectangle 12" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{Binding DemoTitle}" FontSize="16" FontFamily="OpenSansSemibold" TextColor="#132D46" />
+                    <Label Text="{Binding DemoDisclaimer}" FontSize="12" TextColor="#7A5117" />
+                    <Label Text="{Binding DemoDestination}" FontSize="12" TextColor="#52697E" />
+                    <Button Text="Load / show demo drive" Clicked="OnDemoClicked" IsEnabled="{Binding CanLoadDemo}"
+                            AutomationId="LoadDemoDrive" Style="{StaticResource SecondaryButton}" />
+                    <Label Text="{Binding DemoSummary}" IsVisible="{Binding HasDemo}" FontSize="12" TextColor="#132D46" />
+                    <Label Text="{Binding DemoAttribution}" FontSize="11" TextColor="#52697E" />
+                </VerticalStackLayout>
+            </Border>
+            <Label Grid.Row="6" Text="You control recording. Saved coordinates stay in this app; map tiles use the platform map provider."
+                   FontSize="11" TextColor="#52697E" HorizontalTextAlignment="Center" />
+        </Grid>
+    </ScrollView>
+</ContentPage>

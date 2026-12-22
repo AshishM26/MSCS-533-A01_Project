@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <!-- Copy to LocalConfig.props (ignored). Never put a real key in this example. -->
+    <GoogleMapsApiKey>YOUR_GOOGLE_MAPS_API_KEY</GoogleMapsApiKey>
+    <!-- Optional: <AndroidSdkDirectory>/path/to/Android/sdk</AndroidSdkDirectory> -->
+    <!-- Optional: <JavaSdkDirectory>/path/to/jdk-21/Contents/Home</JavaSdkDirectory> -->
+  </PropertyGroup>
+</Project>
